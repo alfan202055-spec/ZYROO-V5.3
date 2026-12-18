@@ -1,4 +1,5 @@
-name: Build APK
+
+name: Build ZYRO TOOLS V5.3
 
 on:
   push:
@@ -8,18 +9,23 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Ekstrak zip
-        run: unzip -q "$(ls ZyroTools-*.zip | sort -V | tail -1)"
+      - name: Extract source ZIP
+        run: |
+          unzip -q ZYRO_TOOLS_V5.3_source.zip -d .
 
-      - uses: actions/setup-java@v4
+      - name: Setup JDK
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.4'
 
@@ -27,9 +33,9 @@ jobs:
         working-directory: ZyroToolsApp
         run: |
           gradle assembleDebug --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk ZyroTools-V5.2-alpha.apk
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: ZyroTools-V5.2-alpha
-          path: ZyroToolsApp/ZyroTools-V5.2-alpha.apk
+          name: ZYRO-TOOLS-V5.3
+          path: ZyroToolsApp/app/build/outputs/apk/debug/app-debug.apk
